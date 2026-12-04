@@ -1,6 +1,6 @@
 # EIS ECM DRT MCP
 
-<!-- mcp-name: io.github.zidingwang/eis-analysis-mcp -->
+<!-- mcp-name: io.github.ZidingWang/eis-analysis-mcp -->
 
 [中文](#中文) | [English](#english)
 
@@ -60,7 +60,7 @@ tool_timeout_sec = 3600
 
 若图形客户端找不到 `uvx`，将 command 改为本机 uvx 的绝对路径。以下传统 clone + 脚本启动方式仍然支持。
 
-拟发布的 v1.0.2 包名为 `eis-ecm-drt-mcp`；正式发布到 PyPI 后可使用 `uvx eis-ecm-drt-mcp` 启动。当前 PyPI 与官方 MCP Registry 发布尚未完成，仍请使用上述 GitHub 命令。两个既有执行入口及 Python 导入路径保持不变。
+PyPI 包名为 `eis-ecm-drt-mcp`，已发布的版本可使用 `uvx eis-ecm-drt-mcp` 启动。v1.0.3 仅修正官方 MCP Registry 所需的项目命名空间大小写；两个既有执行入口及 Python 导入路径保持不变。
 
 ### 安装与启动（传统方式）
 
@@ -252,9 +252,9 @@ For other MCP clients using the `mcpServers` JSON format:
 
 If a GUI client cannot locate `uvx`, use its absolute executable path in the command field. The traditional clone-and-script installation below is still supported.
 
-### PyPI / MCP Registry release preparation (not yet published)
+### PyPI / MCP Registry release
 
-The proposed v1.0.2 distribution is named `eis-ecm-drt-mcp` so a bare `uvx eis-ecm-drt-mcp` starts the MCP server once that package is published. Both existing executable names (`eis-ecm-drt` for the CLI, `eis-ecm-drt-mcp` for the server) and the `eis_ecm_drt` Python import path are unchanged. Until a package is published, use the GitHub command above. The local `server.json` contains candidate registration metadata, not an assertion of a published registry entry.
+The PyPI distribution is named `eis-ecm-drt-mcp`; a released version can be launched with `uvx eis-ecm-drt-mcp`. Version 1.0.3 corrects the case-sensitive MCP Registry namespace only. Both existing executable names (`eis-ecm-drt` for the CLI, `eis-ecm-drt-mcp` for the server) and the `eis_ecm_drt` Python import path are unchanged. The local `server.json` contains registration metadata, not an assertion of a published registry entry.
 
 ### Install and start (traditional method)
 
