@@ -53,7 +53,7 @@ jobs:
           project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
           server = json.loads(pathlib.Path("server.json").read_text())
           assert project["name"] == "eis-ecm-drt-mcp"
-          assert server["name"] == "io.github.zidingwang/eis-analysis-mcp"
+          assert server["name"] == "io.github.ZidingWang/eis-analysis-mcp"
           assert server["version"] == project["version"]
           pkg, = server["packages"]
           assert pkg["registryType"] == "pypi"
@@ -148,7 +148,7 @@ jobs:
           version="$(jq -er '.version' server.json)"
           for attempt in $(seq 1 12); do
             if curl -fsSL --max-time 30 "https://pypi.org/pypi/eis-ecm-drt-mcp/$version/json" -o pypi-release.json &&
-               jq -e --arg v "$version" '.info.name == "eis-ecm-drt-mcp" and .info.version == $v and (.info.description | contains("mcp-name: io.github.zidingwang/eis-analysis-mcp"))' pypi-release.json >/dev/null; then
+               jq -e --arg v "$version" '.info.name == "eis-ecm-drt-mcp" and .info.version == $v and (.info.description | contains("mcp-name: io.github.ZidingWang/eis-analysis-mcp"))' pypi-release.json >/dev/null; then
               exit 0
             fi
             sleep 10
