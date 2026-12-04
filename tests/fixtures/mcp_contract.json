@@ -1,0 +1,955 @@
+{
+  "instructions": "An EIS task must not finish with only a chat attachment. If analyze_eis_file or analyze_eis_batch returned a desktop output_dir, report it. Otherwise call publish_analysis_results on the generated ZIP or result directory, verify the returned desktop output_dir, and only then report completion. Do not move or delete the source results.",
+  "tools": [
+    {
+      "name": "get_analysis_choices",
+      "description": "MANDATORY first step: show every ECM model and every DRT preset, including custom options, then ask the user to explicitly select both before analysis.",
+      "parameters": {
+        "properties": {},
+        "title": "get_analysis_choicesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_ecm_models",
+      "description": "Show all six fixed ECM choices, the recommendation, and custom-expression support.",
+      "parameters": {
+        "properties": {},
+        "title": "list_ecm_modelsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_drt_options",
+      "description": "Show all four DRT presets, the recommendation, and complete custom parameters.",
+      "parameters": {
+        "properties": {},
+        "title": "list_drt_optionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "publish_analysis_results",
+      "description": "Mandatory finalizer for task-local EIS results: copy a directory or safely extract a ZIP into the current user's desktop EIS Analysis output folder.",
+      "parameters": {
+        "properties": {
+          "source_path": {
+            "title": "Source Path",
+            "type": "string"
+          },
+          "folder_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Folder Name"
+          }
+        },
+        "required": [
+          "source_path"
+        ],
+        "title": "publish_analysis_resultsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "validate_eis",
+      "description": "Validate one EIS file or one in-memory EIS dataset.",
+      "parameters": {
+        "properties": {
+          "input_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Input Path"
+          },
+          "frequency_hz": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Frequency Hz"
+          },
+          "z_real_ohm": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Z Real Ohm"
+          },
+          "z_imag_ohm": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Z Imag Ohm"
+          }
+        },
+        "title": "validate_eisArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "validate_eis_batch",
+      "description": "Validate multiple Excel, TXT, CSV, or TSV EIS files and auto-detect columns.",
+      "parameters": {
+        "properties": {
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "recursive": {
+            "default": true,
+            "title": "Recursive",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "inputs"
+        ],
+        "title": "validate_eis_batchArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "fit_ecm",
+      "description": "Call get_analysis_choices first, show every option, obtain explicit ECM confirmation, then fit one in-memory EIS dataset.",
+      "parameters": {
+        "properties": {
+          "frequency_hz": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Frequency Hz",
+            "type": "array"
+          },
+          "z_real_ohm": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Z Real Ohm",
+            "type": "array"
+          },
+          "z_imag_ohm": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Z Imag Ohm",
+            "type": "array"
+          },
+          "ecm_model": {
+            "title": "Ecm Model",
+            "type": "string"
+          },
+          "ecm_model_confirmed_by_user": {
+            "default": false,
+            "title": "Ecm Model Confirmed By User",
+            "type": "boolean"
+          },
+          "ecm_weighting": {
+            "default": "modulus",
+            "title": "Ecm Weighting",
+            "type": "string"
+          },
+          "ecm_max_nfev": {
+            "default": 1000,
+            "title": "Ecm Max Nfev",
+            "type": "integer"
+          },
+          "ecm_initial": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Initial"
+          },
+          "ecm_bounds": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Bounds"
+          }
+        },
+        "required": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm",
+          "ecm_model"
+        ],
+        "title": "fit_ecmArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "calculate_drt",
+      "description": "Call get_analysis_choices first, show every option, obtain explicit DRT confirmation, then calculate one in-memory EIS dataset.",
+      "parameters": {
+        "properties": {
+          "frequency_hz": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Frequency Hz",
+            "type": "array"
+          },
+          "z_real_ohm": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Z Real Ohm",
+            "type": "array"
+          },
+          "z_imag_ohm": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Z Imag Ohm",
+            "type": "array"
+          },
+          "drt_config": {
+            "additionalProperties": true,
+            "title": "Drt Config",
+            "type": "object"
+          },
+          "drt_config_confirmed_by_user": {
+            "default": false,
+            "title": "Drt Config Confirmed By User",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "frequency_hz",
+          "z_real_ohm",
+          "z_imag_ohm",
+          "drt_config"
+        ],
+        "title": "calculate_drtArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_eis_file",
+      "description": "Call get_analysis_choices first, show all ECM/DRT choices, and obtain explicit confirmation of both before analyzing one EIS file.",
+      "parameters": {
+        "properties": {
+          "input_path": {
+            "title": "Input Path",
+            "type": "string"
+          },
+          "ecm_models": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ecm Models",
+            "type": "array"
+          },
+          "drt_config": {
+            "additionalProperties": true,
+            "title": "Drt Config",
+            "type": "object"
+          },
+          "ecm_models_confirmed_by_user": {
+            "default": false,
+            "title": "Ecm Models Confirmed By User",
+            "type": "boolean"
+          },
+          "drt_config_confirmed_by_user": {
+            "default": false,
+            "title": "Drt Config Confirmed By User",
+            "type": "boolean"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Dir"
+          },
+          "ecm_weighting": {
+            "default": "modulus",
+            "title": "Ecm Weighting",
+            "type": "string"
+          },
+          "ecm_max_nfev": {
+            "default": 1000,
+            "title": "Ecm Max Nfev",
+            "type": "integer"
+          },
+          "ecm_acceptable_relative_rmse": {
+            "default": 0.08,
+            "title": "Ecm Acceptable Relative Rmse",
+            "type": "number"
+          },
+          "ecm_initial": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Initial"
+          },
+          "ecm_bounds": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Bounds"
+          },
+          "make_plots": {
+            "default": true,
+            "title": "Make Plots",
+            "type": "boolean"
+          },
+          "freq_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Freq Col"
+          },
+          "real_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Real Col"
+          },
+          "imag_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Imag Col"
+          },
+          "imag_sign": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Imag Sign"
+          },
+          "sheet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sheet Name"
+          }
+        },
+        "required": [
+          "input_path",
+          "ecm_models",
+          "drt_config"
+        ],
+        "title": "analyze_eis_fileArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_eis_batch",
+      "description": "Call get_analysis_choices first, show all ECM/DRT choices, and obtain explicit confirmation of both before analyzing multiple EIS files.",
+      "parameters": {
+        "properties": {
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "ecm_models": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ecm Models",
+            "type": "array"
+          },
+          "drt_config": {
+            "additionalProperties": true,
+            "title": "Drt Config",
+            "type": "object"
+          },
+          "ecm_models_confirmed_by_user": {
+            "default": false,
+            "title": "Ecm Models Confirmed By User",
+            "type": "boolean"
+          },
+          "drt_config_confirmed_by_user": {
+            "default": false,
+            "title": "Drt Config Confirmed By User",
+            "type": "boolean"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Output Dir"
+          },
+          "ecm_weighting": {
+            "default": "modulus",
+            "title": "Ecm Weighting",
+            "type": "string"
+          },
+          "ecm_max_nfev": {
+            "default": 1000,
+            "title": "Ecm Max Nfev",
+            "type": "integer"
+          },
+          "ecm_acceptable_relative_rmse": {
+            "default": 0.08,
+            "title": "Ecm Acceptable Relative Rmse",
+            "type": "number"
+          },
+          "ecm_initial": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Initial"
+          },
+          "ecm_bounds": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ecm Bounds"
+          },
+          "make_plots": {
+            "default": true,
+            "title": "Make Plots",
+            "type": "boolean"
+          },
+          "recursive": {
+            "default": false,
+            "title": "Recursive",
+            "type": "boolean"
+          },
+          "continue_on_error": {
+            "default": true,
+            "title": "Continue On Error",
+            "type": "boolean"
+          },
+          "freq_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Freq Col"
+          },
+          "real_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Real Col"
+          },
+          "imag_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Imag Col"
+          },
+          "imag_sign": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Imag Sign"
+          },
+          "sheet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sheet Name"
+          }
+        },
+        "required": [
+          "inputs",
+          "ecm_models",
+          "drt_config"
+        ],
+        "title": "analyze_eis_batchArguments",
+        "type": "object"
+      }
+    }
+  ],
+  "choices": {
+    "action_required": "Present every choice below and ask the user to select both ECM and DRT.",
+    "presentation_requirements": [
+      "Show all six ECM models before asking the user to choose.",
+      "Mark L-R0-RWQ as recommended, but do not hide the other models.",
+      "State that the user may enter a custom ECM expression.",
+      "Show all four DRT presets before asking the user to choose.",
+      "Mark balanced as recommended, but do not hide the other presets.",
+      "State that the user may provide a complete custom DRT configuration.",
+      "Do not run analysis until the user explicitly confirms both choices."
+    ],
+    "ecm": {
+      "models": [
+        {
+          "id": "L-R0-RWQ",
+          "display_name": "R-W branch with CPE",
+          "circuit": "L1 + R0 + ((R1 + W1) || CPE1)",
+          "expression": "L1-R0-((R1-W1)||CPE1)",
+          "description": "R1 and one-parameter W1 are in series, then in parallel with CPE1.",
+          "recommended": true
+        },
+        {
+          "id": "L-R0-RQ",
+          "display_name": "Single CPE arc",
+          "circuit": "L1 + R0 + (R1 || CPE1)",
+          "expression": "L1-R0-(R1||CPE1)",
+          "description": "One non-ideal polarization arc without Warburg diffusion.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-RC",
+          "display_name": "Single ideal RC arc",
+          "circuit": "L1 + R0 + (R1 || C1)",
+          "expression": "L1-R0-(R1||C1)",
+          "description": "One ideal RC polarization arc.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-2RC",
+          "display_name": "Double ideal RC arcs",
+          "circuit": "L1 + R0 + (R1 || C1) + (R2 || C2)",
+          "expression": "L1-R0-(R1||C1)-(R2||C2)",
+          "description": "Two ideal RC polarization arcs.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-2RQ",
+          "display_name": "Double CPE arcs",
+          "circuit": "L1 + R0 + (R1 || CPE1) + (R2 || CPE2)",
+          "expression": "L1-R0-(R1||CPE1)-(R2||CPE2)",
+          "description": "Two non-ideal polarization arcs without Warburg diffusion.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-RQ-RWQ",
+          "display_name": "RQ plus R-W/CPE arc",
+          "circuit": "L1 + R0 + (R1 || CPE1) + ((R2 + W1) || CPE2)",
+          "expression": "L1-R0-(R1||CPE1)-((R2-W1)||CPE2)",
+          "description": "Two non-ideal processes; R2 and W1 are in the same series branch.",
+          "recommended": false
+        }
+      ],
+      "primary_models": [
+        {
+          "id": "L-R0-RWQ",
+          "display_name": "R-W branch with CPE",
+          "circuit": "L1 + R0 + ((R1 + W1) || CPE1)",
+          "expression": "L1-R0-((R1-W1)||CPE1)",
+          "description": "R1 and one-parameter W1 are in series, then in parallel with CPE1.",
+          "recommended": true
+        },
+        {
+          "id": "L-R0-RQ",
+          "display_name": "Single CPE arc",
+          "circuit": "L1 + R0 + (R1 || CPE1)",
+          "expression": "L1-R0-(R1||CPE1)",
+          "description": "One non-ideal polarization arc without Warburg diffusion.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-RC",
+          "display_name": "Single ideal RC arc",
+          "circuit": "L1 + R0 + (R1 || C1)",
+          "expression": "L1-R0-(R1||C1)",
+          "description": "One ideal RC polarization arc.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-2RC",
+          "display_name": "Double ideal RC arcs",
+          "circuit": "L1 + R0 + (R1 || C1) + (R2 || C2)",
+          "expression": "L1-R0-(R1||C1)-(R2||C2)",
+          "description": "Two ideal RC polarization arcs.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-2RQ",
+          "display_name": "Double CPE arcs",
+          "circuit": "L1 + R0 + (R1 || CPE1) + (R2 || CPE2)",
+          "expression": "L1-R0-(R1||CPE1)-(R2||CPE2)",
+          "description": "Two non-ideal polarization arcs without Warburg diffusion.",
+          "recommended": false
+        },
+        {
+          "id": "L-R0-RQ-RWQ",
+          "display_name": "RQ plus R-W/CPE arc",
+          "circuit": "L1 + R0 + (R1 || CPE1) + ((R2 + W1) || CPE2)",
+          "expression": "L1-R0-(R1||CPE1)-((R2-W1)||CPE2)",
+          "description": "Two non-ideal processes; R2 and W1 are in the same series branch.",
+          "recommended": false
+        }
+      ],
+      "recommended_model_id": "L-R0-RWQ",
+      "custom_supported": true,
+      "custom_expression_examples": [
+        "L1-R0-((R1-W1)||CPE1)",
+        "L1-R0-(R1||CPE1)-(R2||CPE2)",
+        "R0-(R1||C1)-W1"
+      ],
+      "selection_required": true
+    },
+    "drt": {
+      "presets": [
+        {
+          "id": "balanced",
+          "display_name": "Automatic mGCV / common",
+          "description": "Recommended TR-RBF analysis; mGCV selects regularization from each spectrum.",
+          "recommended": true,
+          "config": {
+            "tau_min": null,
+            "tau_max": null,
+            "regularization_order": 1,
+            "tau_padding_decades": 0.5,
+            "basis_function": "gaussian",
+            "polarization_removal": "none",
+            "boundary_suppression_factor": 0.0,
+            "nonnegative": true,
+            "fit_r_inf": true,
+            "fit_inductance": true,
+            "weighting": "modulus",
+            "normalization": "polarization_resistance",
+            "lambda_min": 1e-07,
+            "lambda_max": 1.0,
+            "lambda_count": 41,
+            "lambda_value": 0.001,
+            "lambda_selection": "mgcv",
+            "n_tau": 750,
+            "shape_factor": 0.5,
+            "n_basis": null
+          }
+        },
+        {
+          "id": "smooth",
+          "display_name": "Smooth / noise resistant",
+          "description": "Fixed stronger regularization for noisy data; may merge weak nearby peaks.",
+          "recommended": false,
+          "config": {
+            "tau_min": null,
+            "tau_max": null,
+            "regularization_order": 1,
+            "tau_padding_decades": 0.5,
+            "basis_function": "gaussian",
+            "polarization_removal": "none",
+            "boundary_suppression_factor": 0.0,
+            "nonnegative": true,
+            "fit_r_inf": true,
+            "fit_inductance": true,
+            "weighting": "modulus",
+            "normalization": "polarization_resistance",
+            "lambda_min": 1e-07,
+            "lambda_max": 1.0,
+            "lambda_count": 41,
+            "lambda_value": 0.01,
+            "lambda_selection": "fixed",
+            "n_tau": 750,
+            "shape_factor": 0.5,
+            "n_basis": null
+          }
+        },
+        {
+          "id": "high_resolution",
+          "display_name": "High resolution",
+          "description": "Narrower RBFs and weak fixed regularization; retains detail with more over-fitting risk.",
+          "recommended": false,
+          "config": {
+            "tau_min": null,
+            "tau_max": null,
+            "regularization_order": 1,
+            "tau_padding_decades": 0.5,
+            "basis_function": "gaussian",
+            "polarization_removal": "none",
+            "boundary_suppression_factor": 0.0,
+            "nonnegative": true,
+            "fit_r_inf": true,
+            "fit_inductance": true,
+            "weighting": "modulus",
+            "normalization": "polarization_resistance",
+            "lambda_min": 1e-07,
+            "lambda_max": 1.0,
+            "lambda_count": 41,
+            "lambda_value": 0.0001,
+            "lambda_selection": "fixed",
+            "n_tau": 1000,
+            "shape_factor": 0.75,
+            "n_basis": null
+          }
+        },
+        {
+          "id": "fast_preview",
+          "display_name": "Fast preview",
+          "description": "Reduced grid for quick first inspection.",
+          "recommended": false,
+          "config": {
+            "tau_min": null,
+            "tau_max": null,
+            "regularization_order": 1,
+            "tau_padding_decades": 0.5,
+            "basis_function": "gaussian",
+            "polarization_removal": "none",
+            "boundary_suppression_factor": 0.0,
+            "nonnegative": true,
+            "fit_r_inf": true,
+            "fit_inductance": true,
+            "weighting": "modulus",
+            "normalization": "polarization_resistance",
+            "lambda_min": 1e-07,
+            "lambda_max": 1.0,
+            "lambda_count": 41,
+            "lambda_value": 0.001,
+            "lambda_selection": "fixed",
+            "n_tau": 300,
+            "shape_factor": 0.5,
+            "n_basis": 60
+          }
+        }
+      ],
+      "recommended_preset_id": "balanced",
+      "recommended_config": {
+        "tau_min": null,
+        "tau_max": null,
+        "regularization_order": 1,
+        "tau_padding_decades": 0.5,
+        "basis_function": "gaussian",
+        "polarization_removal": "none",
+        "boundary_suppression_factor": 0.0,
+        "nonnegative": true,
+        "fit_r_inf": true,
+        "fit_inductance": true,
+        "weighting": "modulus",
+        "normalization": "polarization_resistance",
+        "lambda_min": 1e-07,
+        "lambda_max": 1.0,
+        "lambda_count": 41,
+        "lambda_value": 0.001,
+        "lambda_selection": "mgcv",
+        "n_tau": 750,
+        "shape_factor": 0.5,
+        "n_basis": null
+      },
+      "custom_supported": true,
+      "custom_config_schema": {
+        "required_fields": [
+          "lambda_value",
+          "lambda_selection",
+          "n_tau",
+          "regularization_order",
+          "basis_function",
+          "shape_factor",
+          "polarization_removal",
+          "boundary_suppression_factor",
+          "nonnegative",
+          "fit_r_inf",
+          "fit_inductance",
+          "weighting"
+        ],
+        "optional_fields": [
+          "n_basis",
+          "tau_min",
+          "tau_max",
+          "tau_padding_decades",
+          "lambda_min",
+          "lambda_max",
+          "lambda_count",
+          "normalization",
+          "max_nfev"
+        ]
+      },
+      "required_fields": [
+        "lambda_value",
+        "lambda_selection",
+        "n_tau",
+        "regularization_order",
+        "basis_function",
+        "shape_factor",
+        "polarization_removal",
+        "boundary_suppression_factor",
+        "nonnegative",
+        "fit_r_inf",
+        "fit_inductance",
+        "weighting"
+      ],
+      "choices": {
+        "basis_function": [
+          "gaussian",
+          "delta",
+          "none"
+        ],
+        "regularization_order": [
+          0,
+          1,
+          2
+        ],
+        "lambda_selection": [
+          "mgcv",
+          "gcv",
+          "fixed"
+        ],
+        "polarization_removal": [
+          "ignore_polarization",
+          "none",
+          "boundary_suppression"
+        ],
+        "weighting": [
+          "modulus",
+          "none"
+        ]
+      },
+      "optional_fields": {
+        "n_basis": "Internal Gaussian basis count; null uses one basis center per measured frequency.",
+        "tau_min": "Leave null to derive it from the highest input frequency.",
+        "tau_max": "Leave null to derive it from the lowest input frequency.",
+        "tau_padding_decades": "Display padding only; coefficient support still follows the input frequency range."
+      },
+      "notes": [
+        "Every preset derives tau_min and tau_max from each input EIS frequency range.",
+        "n_tau controls CSV/plot sampling only; it does not add experimental resolution.",
+        "shape_factor is the Gaussian FWHM coefficient: FWHM = log-tau spacing / shape_factor.",
+        "A recommended preset is not user confirmation; explicit selection is still required."
+      ],
+      "selection_required": true
+    }
+  }
+}

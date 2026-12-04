@@ -1,0 +1,7 @@
+numpy>=1.14
+scipy>=1.8
+pandas>=0.23
+matplotlib>=2.2
+openpyxl>=2.5
+xlrd>=2.0.2
+mcp>=1,<2
