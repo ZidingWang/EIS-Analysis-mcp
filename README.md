@@ -1,5 +1,7 @@
 # EIS ECM DRT MCP
 
+<!-- mcp-name: io.github.zidingwang/eis-analysis-mcp -->
+
 [中文](#中文) | [English](#english)
 
 ## 中文
@@ -19,7 +21,48 @@
 - Git
 - 第一次启动需要联网安装依赖
 
-### 安装与启动
+### 一键启动（推荐：无需手动 clone）
+
+先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 并确认 `uvx` 已在 PATH 中。Windows、macOS 和 Linux 的命令格式相同（已在 Linux / Python 3.12 上验证），从现有的 v1.0.1 GitHub 发布标签安装并启动：
+
+```bash
+uvx --python 3.12 --from "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1" eis-ecm-drt-mcp
+```
+
+首次运行会下载公开源码及依赖并创建独立环境。MCP 使用 STDIO，启动后保持等待是正常现象；测试时可按 Ctrl+C 退出。GitHub 地址只用于安装，并非远程 MCP 服务地址。安装过程需要 Git 和网络访问。Codex 可以直接使用以下配置，无需填写本地源码路径：
+
+```toml
+[mcp_servers.eis-ecm-drt]
+command = "uvx"
+args = ["--python", "3.12", "--from", "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1", "eis-ecm-drt-mcp"]
+startup_timeout_sec = 300
+tool_timeout_sec = 3600
+```
+
+其他支持 `mcpServers` JSON 的客户端可使用以下配置：
+
+```json
+{
+  "mcpServers": {
+    "eis-ecm-drt": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "--from",
+        "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1",
+        "eis-ecm-drt-mcp"
+      ]
+    }
+  }
+}
+```
+
+若图形客户端找不到 `uvx`，将 command 改为本机 uvx 的绝对路径。以下传统 clone + 脚本启动方式仍然支持。
+
+拟发布的 v1.0.2 包名为 `eis-ecm-drt-mcp`；正式发布到 PyPI 后可使用 `uvx eis-ecm-drt-mcp` 启动。当前 PyPI 与官方 MCP Registry 发布尚未完成，仍请使用上述 GitHub 命令。两个既有执行入口及 Python 导入路径保持不变。
+
+### 安装与启动（传统方式）
 
 ```powershell
 git clone https://github.com/ZidingWang/EIS-Analysis-mcp.git
@@ -170,7 +213,50 @@ MCP server for ECM fitting and DRT inversion of EIS files, file lists, and folde
 - Git
 - Internet access for first-run dependency installation
 
-### Install and start
+### One-command launch (recommended, no manual clone)
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and ensure `uvx` is on PATH. The command format is the same on Windows, macOS, and Linux (tested on Linux / Python 3.12). It installs and launches the existing tagged v1.0.1 GitHub release:
+
+```bash
+uvx --python 3.12 --from "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1" eis-ecm-drt-mcp
+```
+
+The first launch downloads the public source and dependencies into an isolated environment. The STDIO process waits for an MCP client; use Ctrl+C to exit a manual smoke test. Git and Internet access are required. The GitHub URL is a package source, not an MCP endpoint. For Codex, no local source path is needed:
+
+```toml
+[mcp_servers.eis-ecm-drt]
+command = "uvx"
+args = ["--python", "3.12", "--from", "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1", "eis-ecm-drt-mcp"]
+startup_timeout_sec = 300
+tool_timeout_sec = 3600
+```
+
+For other MCP clients using the `mcpServers` JSON format:
+
+```json
+{
+  "mcpServers": {
+    "eis-ecm-drt": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "--from",
+        "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.1",
+        "eis-ecm-drt-mcp"
+      ]
+    }
+  }
+}
+```
+
+If a GUI client cannot locate `uvx`, use its absolute executable path in the command field. The traditional clone-and-script installation below is still supported.
+
+### PyPI / MCP Registry release preparation (not yet published)
+
+The proposed v1.0.2 distribution is named `eis-ecm-drt-mcp` so a bare `uvx eis-ecm-drt-mcp` starts the MCP server once that package is published. Both existing executable names (`eis-ecm-drt` for the CLI, `eis-ecm-drt-mcp` for the server) and the `eis_ecm_drt` Python import path are unchanged. Until a package is published, use the GitHub command above. The local `server.json` contains candidate registration metadata, not an assertion of a published registry entry.
+
+### Install and start (traditional method)
 
 Windows:
 
