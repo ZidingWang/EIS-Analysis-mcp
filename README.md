@@ -60,7 +60,11 @@ tool_timeout_sec = 3600
 
 若图形客户端找不到 `uvx`，将 command 改为本机 uvx 的绝对路径。以下传统 clone + 脚本启动方式仍然支持。
 
-PyPI 包名为 `eis-ecm-drt-mcp`，已发布的版本可使用 `uvx eis-ecm-drt-mcp` 启动。
+也可以从 [PyPI](https://pypi.org/project/eis-ecm-drt-mcp/1.0.5/) 安装 `1.0.5`。同一版本可在 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ZidingWang%2Feis-analysis-mcp/versions/1.0.5) 查询。
+
+```bash
+uvx --python 3.12 --from "eis-ecm-drt-mcp==1.0.5" eis-ecm-drt-mcp
+```
 
 ### 安装与启动（传统方式）
 
@@ -254,7 +258,11 @@ If a GUI client cannot locate `uvx`, use its absolute executable path in the com
 
 ### PyPI / MCP Registry release
 
-The PyPI distribution is named `eis-ecm-drt-mcp`; a released version can be launched with `uvx eis-ecm-drt-mcp`. The local `server.json` contains registration metadata, not an assertion of a published registry entry.
+Version `1.0.5` is available on [PyPI](https://pypi.org/project/eis-ecm-drt-mcp/1.0.5/) and in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ZidingWang%2Feis-analysis-mcp/versions/1.0.5).
+
+```bash
+uvx --python 3.12 --from "eis-ecm-drt-mcp==1.0.5" eis-ecm-drt-mcp
+```
 
 ### Install and start (traditional method)
 
