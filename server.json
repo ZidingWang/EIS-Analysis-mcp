@@ -7,12 +7,12 @@
     "url": "https://github.com/ZidingWang/EIS-Analysis-mcp",
     "source": "github"
   },
-  "version": "1.0.3",
+  "version": "1.0.5",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "eis-ecm-drt-mcp",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
