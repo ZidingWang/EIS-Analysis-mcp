@@ -1,5 +1,7 @@
 # EIS ECM DRT MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zidingwang-eis-analysis-mcp-2fccc362/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zidingwang-eis-analysis-mcp-2fccc362)
+
 <!-- mcp-name: io.github.ZidingWang/eis-analysis-mcp -->
 
 [中文](#中文) | [English](#english)
