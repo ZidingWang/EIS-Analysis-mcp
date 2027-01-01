@@ -26,7 +26,7 @@
 先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 并确认 `uvx` 已在 PATH 中。Windows、macOS 和 Linux 的命令格式相同（已在 Linux / Python 3.12 上验证），从 GitHub 的 v1.0.5 发布标签安装并启动：
 
 ```bash
-uvx --python 3.12 --from "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5" eis-ecm-drt-mcp
+uvx --python 3.12 --from "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5" eis-ecm-drt-mcp
 ```
 
 首次运行会下载公开源码及依赖并创建独立环境。MCP 使用 STDIO，启动后保持等待是正常现象；测试时可按 Ctrl+C 退出。GitHub 地址只用于安装，并非远程 MCP 服务地址。安装过程需要 Git 和网络访问。Codex 可以直接使用以下配置，无需填写本地源码路径：
@@ -34,7 +34,7 @@ uvx --python 3.12 --from "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/E
 ```toml
 [mcp_servers.eis-ecm-drt]
 command = "uvx"
-args = ["--python", "3.12", "--from", "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5", "eis-ecm-drt-mcp"]
+args = ["--python", "3.12", "--from", "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5", "eis-ecm-drt-mcp"]
 startup_timeout_sec = 300
 tool_timeout_sec = 3600
 ```
@@ -50,7 +50,7 @@ tool_timeout_sec = 3600
         "--python",
         "3.12",
         "--from",
-        "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5",
+        "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5",
         "eis-ecm-drt-mcp"
       ]
     }
@@ -222,7 +222,7 @@ MCP server for ECM fitting and DRT inversion of EIS files, file lists, and folde
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and ensure `uvx` is on PATH. The command format is the same on Windows, macOS, and Linux (tested on Linux / Python 3.12). It installs and launches the v1.0.5 GitHub release:
 
 ```bash
-uvx --python 3.12 --from "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5" eis-ecm-drt-mcp
+uvx --python 3.12 --from "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5" eis-ecm-drt-mcp
 ```
 
 The first launch downloads the public source and dependencies into an isolated environment. The STDIO process waits for an MCP client; use Ctrl+C to exit a manual smoke test. Git and Internet access are required. The GitHub URL is a package source, not an MCP endpoint. For Codex, no local source path is needed:
@@ -230,7 +230,7 @@ The first launch downloads the public source and dependencies into an isolated e
 ```toml
 [mcp_servers.eis-ecm-drt]
 command = "uvx"
-args = ["--python", "3.12", "--from", "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5", "eis-ecm-drt-mcp"]
+args = ["--python", "3.12", "--from", "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5", "eis-ecm-drt-mcp"]
 startup_timeout_sec = 300
 tool_timeout_sec = 3600
 ```
@@ -246,7 +246,7 @@ For other MCP clients using the `mcpServers` JSON format:
         "--python",
         "3.12",
         "--from",
-        "eis-ecm-drt[mcp] @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5",
+        "eis-ecm-drt-mcp @ git+https://github.com/ZidingWang/EIS-Analysis-mcp.git@v1.0.5",
         "eis-ecm-drt-mcp"
       ]
     }
