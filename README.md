@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.ZidingWang/eis-analysis-mcp -->
 
 [中文](#中文) | [English](#english)
+[View EIS ECM DRT MCP on Glama](https://glama.ai/mcp/servers/ZidingWang/EIS-Analysis-mcp)
 
 ## 中文
 
